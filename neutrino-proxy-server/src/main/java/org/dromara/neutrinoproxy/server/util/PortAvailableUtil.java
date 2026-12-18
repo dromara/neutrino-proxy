@@ -12,9 +12,9 @@ import java.net.Socket;
 public class PortAvailableUtil {
 
     private static void bindPort(String host, int port) throws IOException {
-        Socket s = new Socket();
-        s.bind(new InetSocketAddress(host, port));
-        s.close();
+        try (Socket s = new Socket()) {
+            s.bind(new InetSocketAddress(host, port));
+        }
     }
 
     /**
